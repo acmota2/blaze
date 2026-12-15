@@ -47,7 +47,7 @@ in
       server = "https://acme-v02.api.letsencrypt.org/directory";
     };
     certs.${acmeHost} = {
-      dnsPropagationCheck = true;
+      dnsAuthoritativePropagationCheck = true;
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
       domain = acmeHost;

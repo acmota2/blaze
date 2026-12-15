@@ -100,10 +100,10 @@ in
       };
     };
 
-    resolved.extraConfig = ''
-      DNSStubListener=no
-      MulticastDNS=off
-    '';
+    resolved.settings.Resolve = {
+      DNSStubListener = false;
+      MulticastDNS = false;
+    };
   };
 
   networking.firewall = {

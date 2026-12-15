@@ -8,7 +8,7 @@
     };
     disko.url = "github:nix-community/disko";
     dot-nix-neovim.url = "github:acmota2/dot-nix-neovim";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixos-anywhere.url = "github:nix-community/nixos-anywhere";
     sops-nix.url = "github:Mic92/sops-nix";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
