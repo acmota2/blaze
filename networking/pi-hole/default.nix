@@ -56,6 +56,7 @@ in
   services = {
     pihole-web = {
       enable = true;
+      hostName = mkFqdn "home" "pi-hole";
       ports = [ "8080o" ];
     };
 
