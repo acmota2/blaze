@@ -27,11 +27,9 @@ let
     nixpkgs.lib.nixosSystem {
       inherit system;
       specialArgs = { inherit inputs; };
-      modules = [
-        ./common.nix
-        config.specificModules
-        { config.blaze.neovim = neovimPkg; }
-      ];
+      modules = [ ./common.nix ]
+        ++ config.specificModules
+        ++ [ { config.blaze.neovim = neovimPkg; } ];
     };
 in
 {
