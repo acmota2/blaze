@@ -26,6 +26,7 @@ let
   nixosBuilder = hostname: config:
     nixpkgs.lib.nixosSystem {
       inherit system;
+      specialArgs = { inherit inputs; };
       modules = [
         ./common.nix
         config.specificModules
