@@ -18,10 +18,8 @@ let
 
   mkSystem = format: lib.mapAttrs format systems;
 
-  colmenaBuilder = hostname: config: {
-    meta.nixpkgs = import nixpkgs { inherit system; };
-    meta.specialArgs = { blaze.host.name = hostname; blaze.host.address = config.address; };
-  };
+  colmenaSpecialArgs = hostname: config:
+    { blaze.host.name = hostname; blaze.host.address = config.address; };
 
   nixosBuilder = hostname: config:
     nixpkgs.lib.nixosSystem {
@@ -35,8 +33,10 @@ in
 {
   colmenaHive = colmena.lib.makeHive (
     {
-      meta.nixpkgs = import nixpkgs { inherit system; };
-      meta.specialArgs = mkSystem colmenaBuilder;
+      meta = {
+        nixpkgs = import nixpkgs { inherit system; };
+        specialArgs = mkSystem colmenaSpecialArgs;
+      };
     }
     // mkSystem (
       hostname: config: {
