@@ -25,15 +25,14 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       lib = nixpkgs.lib;
+      hosts = import ./hosts {
+        inherit colmena inputs lib nixpkgs;
+      };
     in
     {
       # Colmena + NixOS
-      colmenaHive = import ./hosts {
-        inherit colmena inputs lib nixpkgs;
-      };
-      nixosConfigurations = import ./hosts {
-        inherit colmena inputs lib nixpkgs;
-      };
+      colmenaHive = hosts.colmenaHive;
+      nixosConfigurations = hosts.nixosConfigurations;
 
       # Shell
       devShells.${system}.default = pkgs.mkShell {
