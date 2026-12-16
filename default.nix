@@ -14,6 +14,7 @@
     curl
     file
     git
+    # Use blaze.neovim if set, otherwise fall back to pkgs.neovim
     config.blaze.neovim
     unzip
     wget
