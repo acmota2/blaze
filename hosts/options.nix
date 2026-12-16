@@ -34,6 +34,11 @@
               type = lib.types.str;
             };
             isDeploy = lib.mkEnableOption "deploy user";
+            hashedPassword = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = null;
+              description = "Pre-hashed password for sudo/console auth (null for deploy users).";
+            };
           };
         });
         description = "Users for the host";
