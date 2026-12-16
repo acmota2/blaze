@@ -1,4 +1,4 @@
-{ my-neovim, pkgs, ... }:
+{ config, pkgs, ... }:
 {
   imports = [
     { system.stateVersion = "26.05"; }
@@ -14,7 +14,7 @@
     curl
     file
     git
-    my-neovim
+    config.blaze.neovim
     unzip
     wget
     zip

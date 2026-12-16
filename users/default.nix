@@ -1,12 +1,7 @@
-{
-  defaultUser,
-  extraUsers ? { },
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 let
   lib = pkgs.lib;
-  users = extraUsers // defaultUser;
+  users = config.blaze.users;
 in
 {
   users = {
@@ -14,7 +9,7 @@ in
     users = lib.mapAttrs (
       name:
       {
-        description ? "Kubernetes user",
+        description,
         isDeploy ? false,
       }:
       {

@@ -1,4 +1,4 @@
-{ hostname, pkgs, ... }:
+{ config, pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     openiscsi
@@ -6,7 +6,7 @@
 
   services.openiscsi = {
     enable = true;
-    name = "iqn.2025-10.xyz.voldemota:${hostname}";
+    name = "iqn.2025-10.xyz.voldemota:${config.blaze.host.name}";
   };
 
   # longhorn patch

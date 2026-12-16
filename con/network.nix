@@ -1,7 +1,7 @@
-{ hostname, ... }:
+{ config, ... }:
 {
   networking = {
     networkmanager.enable = true;
-    hostName = "${hostname}";
+    hostName = config.blaze.host.name;
   };
 }

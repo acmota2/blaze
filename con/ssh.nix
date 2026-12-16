@@ -1,19 +1,11 @@
-{
-  defaultUser,
-  extraUsers ? { },
-  pkgs,
-  ...
-}:
-let
-  users = extraUsers // defaultUser;
-in
+{ config, pkgs, ... }:
 {
   services.openssh = {
     enable = true;
     ports = [ 22 ];
     settings = {
       PasswordAuthentication = false;
-      AllowUsers = pkgs.lib.attrNames users;
+      AllowUsers = pkgs.lib.attrNames config.blaze.users;
       UseDns = true;
       X11Forwarding = false;
       PermitRootLogin = "prohibit-password";

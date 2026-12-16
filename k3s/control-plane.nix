@@ -1,4 +1,4 @@
-{ hostAddress, pkgs, ... }:
+{ config, pkgs, ... }:
 {
   services.k3s = {
     role = "server";
@@ -13,7 +13,7 @@
       "--disable local-storage"
       "--disable servicelb"
       "--disable traefik"
-      "--tls-san=${hostAddress}"
+      "--tls-san=${config.blaze.host.address}"
     ];
   };
 

@@ -6,6 +6,8 @@ This repository currently manages the following machines:
 
 **k3s-control**: A k3s Kubernetes control plane declared with NixOS.
 
+**net-control**: A network management server (nginx, Pi-hole) declared with NixOS.
+
 ## Prerequisites
 
 * A local machine with **Nix** installed and **flakes enabled**.
@@ -18,16 +20,16 @@ This repository currently manages the following machines:
 
 To verify that a machine's configuration builds correctly without deploying it, run the following command from the repository root. This is useful as a "dry-run" to catch errors.
 
-For the Immich server:
+For the Kubernetes control plane:
 
 ```
-nix build .#nixosConfigurations.images-sack.config.system.build.toplevel
+nix build .#nixosConfigurations.k3s-control.config.system.build.toplevel
 ```
 
-For the media stack server:
+For the network management server:
 
 ```
-nix build .#nixosConfigurations.arr-stack.config.system.build.toplevel
+nix build .#nixosConfigurations.net-control.config.system.build.toplevel
 ```
 
 ### Updating a machine
