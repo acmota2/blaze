@@ -2,6 +2,8 @@
 
 let
   system = "x86_64-linux";
+  neovimPkg = inputs.dot-nix-neovim.packages.${system}.default;
+
   systems = {
     k3s-control = {
       specificModules = [
@@ -27,6 +29,7 @@ let
       modules = [
         ./common.nix
         config.specificModules
+        { config.blaze.neovim = neovimPkg; }
       ];
     };
 in
