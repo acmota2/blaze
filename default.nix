@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 {
   imports = [
-    { system.stateVersion = "26.05"; }
+    { system.stateVersion = "26.11"; }
     ./boot/default.nix
     ./con/default.nix
     ./localization/default.nix
@@ -14,7 +14,6 @@
     curl
     file
     git
-    # Use blaze.neovim if set, otherwise fall back to pkgs.neovim
     config.blaze.neovim
     unzip
     wget

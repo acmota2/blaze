@@ -4,58 +4,58 @@ let
   system = "x86_64-linux";
   neovimPkg = inputs.dot-nix-neovim.packages.${system}.default;
 
-  systems = {
-    k3s-control = {
-      specificModules = [
-        ./k3s-control
-      ];
-    };
-
-    net-control = {
-      specificModules = [
-        ./net-control
-      ];
-    };
+  # Host-specific module directories, discovered statically so flake
+  # path-copying works (no dynamic `./. + "/${name}"`).
+  specificModules = {
+    k3s-control = ./k3s-control;
+    net-control = ./net-control;
   };
 
-  mkSystem = format: lib.mapAttrs format systems;
+  # Shared modules + the neovim package, identical for NixOS and Colmena.
+  commonModules = [
+    ./common.nix
+    { blaze.neovim = neovimPkg; }
+  ];
 
-  colmenaSpecialArgs = hostname: config:
-    { blaze.host.name = hostname; blaze.host.address = config.address; };
-
-  nixosBuilder = hostname: config:
+  mkNixos = name: _:
     nixpkgs.lib.nixosSystem {
       inherit system;
       specialArgs = { inherit inputs; };
-      modules = [ ./common.nix ]
-        ++ config.specificModules
-        ++ [ { config.blaze.neovim = neovimPkg; } ];
+      modules = commonModules ++ [ specificModules.${name} ];
     };
+
+  # A Colmena node: imports the host module dir, exports deployment settings.
+  # `targetHost` is read from the host's own `blaze.host.address` option.
+  mkColmenaNode = name: { config, ... }: {
+    imports = [ specificModules.${name} ];
+    deployment.targetHost = config.blaze.host.address;
+  };
 in
 {
-  colmenaHive = colmena.lib.makeHive (
-    {
-      meta = {
-        nixpkgs = import nixpkgs { inherit system; };
-        specialArgs = mkSystem colmenaSpecialArgs;
-      };
-    }
-    // mkSystem (
-      hostname: config: {
-        imports = config.specificModules;
-        deployment = {
-          targetUser = "deploy";
-          targetHost = config.address;
-          buildOnTarget = true;
-          privilegeEscalationCommand = [
-            "sudo"
-            "-H"
-            "--"
-          ];
-        };
-      }
-    )
-  );
+  nixosConfigurations = lib.mapAttrs mkNixos specificModules;
 
-  nixosConfigurations = mkSystem nixosBuilder;
+  colmenaHive = colmena.lib.makeHive {
+    meta = {
+      nixpkgs = import nixpkgs { inherit system; };
+      # A single attrset applied to every node (NOT a per-host map).
+      specialArgs = { inherit inputs; };
+    };
+
+    defaults = {
+      imports = [ ./common.nix ];
+      blaze.neovim = neovimPkg;
+      deployment = {
+        targetUser = "deploy";
+        buildOnTarget = true;
+        privilegeEscalationCommand = [
+          "sudo"
+          "-H"
+          "--"
+        ];
+      };
+    };
+
+    k3s-control = mkColmenaNode "k3s-control";
+    net-control = mkColmenaNode "net-control";
+  };
 }
