@@ -4,8 +4,6 @@
   blaze = {
     host = {
       name = "k3s-control";
-      domain = "hosts.voldemota.xyz";
-      address = "k3s-control.hosts.voldemota.xyz";
       tags = [ "k8s" ];
     };
     users = {

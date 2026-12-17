@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 {
   options = {
@@ -11,13 +11,15 @@
 
         domain = lib.mkOption {
           type = lib.types.str;
-          default = "hosts.voldemota.xyz";
+          default = "blaze.voldemota.xyz";
           description = "Domain for the host";
         };
 
         address = lib.mkOption {
           type = lib.types.str;
-          description = "Full address of the host";
+          default = "${config.blaze.host.name}.${config.blaze.host.domain}";
+          defaultText = lib.literalExpression ''"''${config.blaze.host.name}.''${config.blaze.host.domain}"'';
+          description = "Full address of the host, derived from name and domain";
         };
 
         tags = lib.mkOption {
