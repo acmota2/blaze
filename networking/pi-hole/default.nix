@@ -1,8 +1,10 @@
-{ lib, ... }:
+{ config, lib, ... }:
 let
+  inherit (config.blaze) ingress;
+
   hosts = {
     a = {
-      "hosts" = {
+      "blaze" = {
         "git" = "192.168.1.11";
         "k3s-control" = "192.168.1.9";
         "net-control" = "192.168.1.4";
@@ -11,7 +13,6 @@ let
       };
 
       "." = {
-        "home" = "192.168.1.4";
         "mc" = "192.168.1.7";
       };
 
@@ -19,21 +20,8 @@ let
         "nfs" = "192.168.1.2";
       };
     };
-
-    cname = {
-      "home" = [
-        "git"
-        "infisical"
-        "omv"
-        "pelican"
-        "pi-hole"
-        "pve-apps"
-        "pve-infra"
-        "wg"
-      ];
-    };
   };
-  inherit (hosts) a cname;
+  inherit (hosts) a;
   topHost = "voldemota.xyz";
   mkFqdn =
     base: record: if base == "." then "${record}.${topHost}" else "${record}.${base}.${topHost}";
@@ -56,7 +44,7 @@ in
   services = {
     pihole-web = {
       enable = true;
-      hostName = mkFqdn "home" "pi-hole";
+      hostName = "pi-hole.${ingress.domain}";
       ports = [ "8080o" ];
     };
 
@@ -73,12 +61,6 @@ in
         expandHosts = true;
 
         dns = {
-          cnameRecords = lib.concatLists (
-            lib.mapAttrsToList (
-              zone: entries: lib.map (name: "${name}.${zone}.${topHost},${zone}.${topHost}") entries
-            ) cname
-          );
-
           hosts = lib.concatLists (
             lib.mapAttrsToList (
               base: records: lib.mapAttrsToList (record: ip: "${ip} ${mkFqdn base record}") records
@@ -90,14 +72,10 @@ in
             "1.0.0.1"
           ];
         };
-        misc.readOnly = false;
-        # webserver = {
-        #   port = "8080o";
-        #   api = {
-        #     app_pwhash = config.sops.placeholder.pihole-app-pwhash;
-        #     pwhash = config.sops.placeholder.pihole-pwhash;
-        #   };
-        # };
+
+        misc.dnsmasq_lines = [
+          "address=/${ingress.domain}/${ingress.address}"
+        ];
       };
     };
 
@@ -105,11 +83,5 @@ in
       DNSStubListener = false;
       MulticastDNS = false;
     };
-  };
-
-  networking.firewall = {
-    enable = true;
-    allowedTCPPorts = [ 8080 ];
-    allowedUDPPorts = [ 53 ];
   };
 }
