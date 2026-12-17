@@ -2,6 +2,7 @@
 {
   imports = [
     { system.stateVersion = "26.11"; }
+    ./options.nix
     ./boot/default.nix
     ./con/default.nix
     ./localization/default.nix
