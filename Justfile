@@ -3,4 +3,4 @@ install-host HOST:
     --flake .#{{ HOST }} \
     --generate-hardware-config nixos-generate-config hosts/{{ HOST }}/hardware.nix \
     --build-on-remote \
-    nixos@{{ HOST }}.hosts.voldemota.xyz
+    nixos@{{ HOST }}.blaze.voldemota.xyz
