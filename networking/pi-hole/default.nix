@@ -73,9 +73,13 @@ in
           ];
         };
 
-        misc.dnsmasq_lines = [
-          "address=/${ingress.domain}/${ingress.address}"
-        ];
+        misc = {
+          dnsmasq_lines = [
+            "address=/${ingress.domain}/${ingress.address}"
+          ];
+          # external-dns writes records via the Pi-hole API.
+          readOnly = false;
+        };
       };
     };
 
