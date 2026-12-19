@@ -13,7 +13,7 @@
       "--disable local-storage"
       "--disable servicelb"
       "--disable traefik"
-      "--tls-san=${config.blaze.host.address}"
+      "--tls-san=${config.nether.host.address}"
     ];
   };
 

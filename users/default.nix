@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 let
   lib = pkgs.lib;
-  users = config.blaze.users;
+  users = config.nether.users;
   # Generate with: mkpasswd -m yescrypt 'your_password'
   # Replace this hash with your desired password hash.
   adminPasswordHash = "$y$j9T$yuw/4Y4P8t7PoUw4768TM/$Td8NLkw96rff9Nt1fwkTGAeL1xRLTVyhOz0Rt1jiJY8";

@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  blaze = {
+  nether = {
     host = {
       name = "k3s-control";
       tags = [ "k8s" ];

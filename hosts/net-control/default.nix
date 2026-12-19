@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  blaze = {
+  nether = {
     host = {
       name = "net-control";
     };

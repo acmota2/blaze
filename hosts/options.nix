@@ -2,7 +2,7 @@
 
 {
   options = {
-    blaze = {
+    nether = {
       host = {
         name = lib.mkOption {
           type = lib.types.str;
@@ -11,14 +11,14 @@
 
         domain = lib.mkOption {
           type = lib.types.str;
-          default = "blaze.voldemota.xyz";
+          default = "nether.voldemota.xyz";
           description = "Domain for the host";
         };
 
         address = lib.mkOption {
           type = lib.types.str;
-          default = "${config.blaze.host.name}.${config.blaze.host.domain}";
-          defaultText = lib.literalExpression ''"''${config.blaze.host.name}.''${config.blaze.host.domain}"'';
+          default = "${config.nether.host.name}.${config.nether.host.domain}";
+          defaultText = lib.literalExpression ''"''${config.nether.host.name}.''${config.nether.host.domain}"'';
           description = "Full address of the host, derived from name and domain";
         };
 

@@ -6,7 +6,7 @@
 
   services.openiscsi = {
     enable = true;
-    name = "iqn.2025-10.xyz.voldemota:${config.blaze.host.name}";
+    name = "iqn.2025-10.xyz.voldemota:${config.nether.host.name}";
   };
 
   # longhorn patch

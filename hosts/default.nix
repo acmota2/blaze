@@ -14,7 +14,7 @@ let
   # Shared modules + the neovim package, identical for NixOS and Colmena.
   commonModules = [
     ./common.nix
-    { blaze.neovim = neovimPkg; }
+    { nether.neovim = neovimPkg; }
   ];
 
   mkNixos = name: _:
@@ -25,10 +25,10 @@ let
     };
 
   # A Colmena node: imports the host module dir, exports deployment settings.
-  # `targetHost` is read from the host's own `blaze.host.address` option.
+  # `targetHost` is read from the host's own `nether.host.address` option.
   mkColmenaNode = name: { config, ... }: {
     imports = [ specificModules.${name} ];
-    deployment.targetHost = config.blaze.host.address;
+    deployment.targetHost = config.nether.host.address;
   };
 in
 {
@@ -43,7 +43,7 @@ in
 
     defaults = {
       imports = [ ./common.nix ];
-      blaze.neovim = neovimPkg;
+      nether.neovim = neovimPkg;
       deployment = {
         targetUser = "deploy";
         buildOnTarget = true;

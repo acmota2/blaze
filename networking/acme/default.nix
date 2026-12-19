@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.blaze) ingress;
+  inherit (config.nether) ingress;
   email = "acmota2@gmail.com";
 in
 {
@@ -23,8 +23,8 @@ in
       domain = ingress.domain;
       environmentFile = config.sops.secrets.cloudflare-token.path;
       extraDomainNames = [ "*.${ingress.domain}" ];
-      group = config.blaze.acme.group;
-      reloadServices = config.blaze.acme.reloadServices;
+      group = config.nether.acme.group;
+      reloadServices = config.nether.acme.reloadServices;
     };
   };
 }

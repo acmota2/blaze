@@ -1,10 +1,10 @@
 { config, lib, ... }:
 let
-  inherit (config.blaze) ingress;
+  inherit (config.nether) ingress;
 
   hosts = {
     a = {
-      "blaze" = {
+      "nether" = {
         "git" = "192.168.1.11";
         "k3s-control" = "192.168.1.9";
         "net-control" = "192.168.1.4";

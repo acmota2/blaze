@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  inherit (config.blaze) ingress;
+  inherit (config.nether) ingress;
 
   mkRoute = route:
     let

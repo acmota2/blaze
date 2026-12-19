@@ -15,7 +15,7 @@
     curl
     file
     git
-    config.blaze.neovim
+    config.nether.neovim
     unzip
     wget
     zip

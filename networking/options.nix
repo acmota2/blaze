@@ -1,7 +1,7 @@
 { lib, ... }:
 
 {
-  options.blaze = {
+  options.nether = {
     ingress = {
       domain = lib.mkOption {
         type = lib.types.str;
